@@ -7,6 +7,8 @@ import {
   Repeat2,
   Play,
   Film,
+  Sun,
+  Moon,
 } from "lucide-react";
 import {
   Accordion,
@@ -30,6 +32,13 @@ const days = [
   "Dimanche",
 ];
 function App() {
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
+  function toggleTheme() {
+    const theme = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    setDark(!dark);
+    try { localStorage.setItem("atelier-12.theme", theme); } catch { /* Storage may be disabled. */ }
+  }
   const [id, select] = useState<"A" | "B">("A");
   return (
     <>
@@ -41,6 +50,9 @@ function App() {
           <nav>
             <a href="#seances">Séances</a>
             <a href="#planning">Planning</a>
+            <button type="button" className="grid size-10 place-items-center rounded-full border" aria-label="Mode sombre" aria-pressed={dark} title={dark ? "Passer au mode clair" : "Passer au mode sombre"} onClick={toggleTheme}>
+              {dark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+            </button>
           </nav>
         </div>
       </header>

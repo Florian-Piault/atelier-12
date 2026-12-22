@@ -9,6 +9,14 @@
       content="Retrouve tes séances A et B avec haltères de 12 kg : planning de la semaine, gestes, répétitions et temps de repos."
     />
     <title>Atelier 12 — Haltères en télétravail</title>
+    <script>
+      let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+      try {
+        const saved = localStorage.getItem('atelier-12.theme');
+        if (saved !== null) dark = saved === 'dark';
+      } catch {}
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    </script>
   </head>
   <body>
     <div id="root"></div>

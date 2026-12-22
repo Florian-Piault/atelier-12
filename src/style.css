@@ -291,6 +291,27 @@ footer a {
 section[id] {
   scroll-margin-top: 16px;
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #e6eee6;
+  background: #101914;
+}
+[data-theme="dark"] :is(aside section, [data-slot="accordion"], .switch) {
+  background: #1c2a22;
+}
+[data-theme="dark"] :is(header, footer, aside section, aside li, [data-slot="accordion"], [data-slot="accordion-item"], .links a) {
+  border-color: #435448;
+}
+[data-theme="dark"] :is(.meta, .exercise small, aside small, footer, .label) {
+  color: #b7c8bb;
+}
+[data-theme="dark"] :is(.num, .switch [aria-pressed="true"]) {
+  background: #364d3d;
+  color: #dcf4ce;
+}
+[data-theme="dark"] .detail li::marker,
+[data-theme="dark"] .chain { color: #b1db9c; }
+[data-theme="dark"] :focus-visible { outline-color: #b1db9c; }
 @media (max-width: 720px) {
   .layout {
     grid-template-columns: 1fr;
